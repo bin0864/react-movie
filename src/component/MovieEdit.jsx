@@ -1,7 +1,10 @@
 import React, {useState, useRef} from 'react'
+import { useTodoStore } from '../context/TodoContext'
 import './MovieEdit.css'
 
-const MovieEditor = ({onCreate}) => {
+const MovieEditor = () => {
+    const {createTodo} = useTodoStore()
+
     const [title, setTitle] = useState('')
     const [rating, setRating] = useState(5)
     const inputRef = useRef()
@@ -15,18 +18,19 @@ const MovieEditor = ({onCreate}) => {
     }
 
     const onKeyDown = (e) => {
-        if(e.key === 'Enter'){
+        if (e.key === 'Enter') {
             onSubmit()
         }
     }
 
     const onSubmit = () => {
-        if(title.trim() === ''){
+        if (title.trim() === '') {
             inputRef.current.focus()
             return
         }
 
-        onCreate(title, rating)
+        createTodo(title, rating)
+
         setTitle('')
         setRating(5)
     }
@@ -42,7 +46,10 @@ const MovieEditor = ({onCreate}) => {
                 placeholder="영화 제목을 입력하세요"
             />
 
-            <select value={rating} onChange={onChangeRating}>
+            <select
+                value={rating}
+                onChange={onChangeRating}
+            >
                 <option value={5}>★★★★★</option>
                 <option value={4}>★★★★☆</option>
                 <option value={3}>★★★☆☆</option>

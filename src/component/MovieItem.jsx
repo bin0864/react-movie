@@ -1,4 +1,5 @@
 import React, {useState} from 'react'
+import { useTodoStore } from '../context/TodoContext'
 import './MovieItem.css'
 
 const toInputDate = (time) => {
@@ -9,9 +10,13 @@ const toInputDate = (time) => {
     return `${d.getFullYear()}-${mm}-${dd}`
 }
 
-const MovieItem = ({
-    id, isDone, title, rating, date, onUpdate, onDelete
-}) => {
+const MovieItem = ({id, isDone, title, rating, date}) => {
+
+    const {
+        toggleTodo,
+        updateTodo,
+        deleteTodo
+    } = useTodoStore()
 
     const [isEdit, setIsEdit] = useState(false)
     const [editTitle, setEditTitle] = useState(title)
@@ -19,25 +24,29 @@ const MovieItem = ({
     const [editDate, setEditDate] = useState(toInputDate(date))
 
     const onChangeCheck = () => {
-        onUpdate(id, {isDone: !isDone})
+        toggleTodo(id)
     }
 
     const onClickUpdate = () => {
-        if(isEdit){
-            if(!editTitle.trim() || !editDate) return
+        if (isEdit) {
+            if (!editTitle.trim() || !editDate) return
 
-            onUpdate(id, {
-                title: editTitle,
+            updateTodo(id, {
+                title: editTitle.trim(),
                 rating: Number(editRating),
                 date: new Date(editDate + 'T00:00:00').getTime()
             })
+        } else {
+            setEditTitle(title)
+            setEditRating(rating)
+            setEditDate(toInputDate(date))
         }
 
         setIsEdit(!isEdit)
     }
 
     const onClickDeleteButton = () => {
-        onDelete(id)
+        deleteTodo(id)
     }
 
     return (
@@ -54,13 +63,17 @@ const MovieItem = ({
                         type="text"
                         className="title"
                         value={editTitle}
-                        onChange={(e) => setEditTitle(e.target.value)}
+                        onChange={(e) =>
+                            setEditTitle(e.target.value)
+                        }
                     />
 
                     <select
                         className="rating"
                         value={editRating}
-                        onChange={(e) => setEditRating(e.target.value)}
+                        onChange={(e) =>
+                            setEditRating(e.target.value)
+                        }
                     >
                         <option value={5}>★★★★★</option>
                         <option value={4}>★★★★☆</option>
@@ -73,16 +86,20 @@ const MovieItem = ({
                         type="date"
                         className="date"
                         value={editDate}
-                        onChange={(e) => setEditDate(e.target.value)}
+                        onChange={(e) =>
+                            setEditDate(e.target.value)
+                        }
                     />
                 </>
             ) : (
                 <>
-                    <div className="title">{title}</div>
+                    <div className="title">
+                        {title}
+                    </div>
 
                     <div className="rating">
                         {'★'.repeat(rating)}
-                        {'☆'.repeat(5-rating)}
+                        {'☆'.repeat(5 - rating)}
                     </div>
 
                     <div className="date">
