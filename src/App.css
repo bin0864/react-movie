@@ -1,11 +1,41 @@
 .App {
-    max-width: 850px;
-    margin: 50px auto;
-    padding: 40px;
+    width: calc(100% - 48px);
+    max-width: 860px;
+
+    margin: 45px auto;
+    padding: 42px;
+
     display: flex;
     flex-direction: column;
-    gap: 30px;
-    background-color: white;
-    border-radius: 15px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    gap: 34px;
+
+    background-color: var(--paper);
+    border: 1px solid var(--line);
+
+    box-shadow: 0 12px 44px #473a2010;
+}
+
+.ArchiveFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    color: var(--muted);
+}
+
+.ArchiveFooter span:first-child {
+    color: var(--primary);
+}
+
+.storage-error {
+    margin: 0;
+    padding: 12px;
+    background-color: #f5e6e1;
+    border: 1px solid var(--primary);
 }

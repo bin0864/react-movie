@@ -2,7 +2,7 @@ import { ACTIONS } from './actions'
 
 export const createTodoActions = (dispatch, idRef) => {
     return {
-        createTodo: (title, rating) => {
+        createTodo: (title, rating, poster = "") => {
             const text = (title ?? "").trim()
 
             if (!text) return
@@ -12,7 +12,9 @@ export const createTodoActions = (dispatch, idRef) => {
                 isDone: false,
                 title: text,
                 rating: Number(rating),
-                date: new Date().getTime()
+                date: new Date().getTime(),
+                poster: poster,
+                watchedDate: null
             }
 
             dispatch({
@@ -24,7 +26,8 @@ export const createTodoActions = (dispatch, idRef) => {
         toggleTodo: (id) =>
             dispatch({
                 type: ACTIONS.TOGGLE,
-                id
+                id,
+                watchedDate: new Date().getTime()
             }),
 
         updateTodo: (targetId, updates) => {
