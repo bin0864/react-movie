@@ -1,8 +1,10 @@
 import React, {useState} from 'react'
 import MovieItem from './MovieItem'
+import { useTodoStore } from '../context/TodoContext'
 import './MovieList.css'
 
-const MovieList = ({movies, onUpdate, onDelete}) => {
+const MovieList = () => {
+    const {todos: movies} = useTodoStore()
     const [search, setSearch] = useState('')
 
     const onChangeSearch = (e) => {
@@ -10,7 +12,7 @@ const MovieList = ({movies, onUpdate, onDelete}) => {
     }
 
     const filteredData = () => {
-        if(search === ''){
+        if (search === '') {
             return movies
         }
 
@@ -39,8 +41,6 @@ const MovieList = ({movies, onUpdate, onDelete}) => {
                     <MovieItem
                         key={movie.id}
                         {...movie}
-                        onUpdate={onUpdate}
-                        onDelete={onDelete}
                     />
                 ))}
             </div>
