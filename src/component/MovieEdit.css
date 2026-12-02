@@ -1,40 +1,189 @@
 .MovieEditor {
+    padding: 24px;
+    background-color: #f0eadf;
+    border: 1px solid var(--line);
+}
+
+.editor-heading {
     display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+
+    border-bottom: 1px dashed var(--line);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    color: var(--primary);
+}
+
+.editor-heading span:last-child {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 400;
+}
+
+.editor-form {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.editor-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.editor-fields > input {
+    width: 100%;
+}
+
+.editor-bottom {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
     gap: 10px;
 }
 
-.MovieEditor input {
-    flex: 1;
-    min-width: 0;
-    padding: 15px;
-    border: 1px solid rgb(220, 220, 220);
-    border-radius: 5px;
-}
-
-.MovieEditor input:focus {
-    outline: none;
-    border-color: #922e2b;
-}
-
-.MovieEditor select {
-    padding: 10px;
-    border: 1px solid rgb(220, 220, 220);
-    border-radius: 5px;
-    background-color: white;
-    color: #d4a047;
+.editor-bottom select {
+    min-width: 124px;
+    color: var(--gold);
     font-size: 16px;
+}
+
+.editor-bottom button {
+    min-height: 44px;
+}
+
+/* 포스터 공통 스타일 */
+
+.poster {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    position: relative;
+    overflow: hidden;
+    background-color: #e5dac9;
+}
+
+.poster img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.poster-placeholder {
+    height: 100%;
+    padding: 12px 8px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+
+    border: 1px solid #cdbda6;
+    background-color: #e5dac9;
+
+    color: var(--primary);
+    text-align: center;
+}
+
+.poster-placeholder > span {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+.poster-placeholder strong {
+    font-size: 11px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.poster-placeholder small {
+    font-size: 7px;
+    letter-spacing: 1px;
+}
+
+.poster-symbol {
+    width: 40px;
+}
+
+.poster-symbol svg {
+    display: block;
+    width: 100%;
+}
+
+/* 이미지 선택 */
+
+.poster-input {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.upload-label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 42px;
+    padding: 10px 12px;
+
+    background-color: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+
+    font-size: 12px;
     cursor: pointer;
 }
 
-.MovieEditor button {
+.upload-label input {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    opacity: 0;
     cursor: pointer;
-    width: 80px;
-    border: none;
-    background-color: #922e2b;
-    color: white;
-    border-radius: 5px;
 }
 
-.MovieEditor button:hover {
-    background-color: #70211f;
+.upload-label:focus-within {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.url-row {
+    display: flex;
+    flex: 1;
+    min-width: 150px;
+    gap: 5px;
+}
+
+.url-row input {
+    width: 100%;
+    flex: 1;
+}
+
+.url-row button {
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background-color: var(--paper);
+    white-space: nowrap;
+    font-size: 12px;
+}
+
+.poster-input .error {
+    flex-basis: 100%;
 }

@@ -15,9 +15,10 @@ import { createTodoActions } from './useTodoActions'
 
 const TodoContext = createContext()
 
-export const TodoProvider = ({children}) => {
+export const TodoProvider = ({ children }) => {
     const [todos, dispatch] = useReducer(todoReducer, [])
     const [initialized, setInitialized] = useState(false)
+    const [storageError, setStorageError] = useState("")
     const idRef = useRef(3)
 
     useEffect(() => {
@@ -30,7 +31,8 @@ export const TodoProvider = ({children}) => {
         })
 
         const maxid = initial.reduce(
-            (max, t) => Math.max(max, t.id), -1
+            (max, t) => Math.max(max, t.id),
+            -1
         )
 
         idRef.current = maxid + 1
@@ -39,14 +41,22 @@ export const TodoProvider = ({children}) => {
 
     useEffect(() => {
         if (initialized) {
-            saveTodos(todos)
+            const success = saveTodos(todos)
+
+            setStorageError(
+                success
+                    ? ""
+                    : "저장 공간이 부족합니다. 이미지 용량을 줄여주세요."
+            )
         }
     }, [todos, initialized])
 
     const actions = createTodoActions(dispatch, idRef)
 
     return (
-        <TodoContext.Provider value={{todos, ...actions}}>
+        <TodoContext.Provider
+            value={{ todos, storageError, ...actions }}
+        >
             {children}
         </TodoContext.Provider>
     )

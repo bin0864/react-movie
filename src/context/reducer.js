@@ -11,14 +11,20 @@ export const todoReducer = (state, action) => {
         case ACTIONS.TOGGLE:
             return state.map((t) =>
                 t.id === action.id
-                    ? {...t, isDone: !t.isDone}
+                    ? {
+                        ...t,
+                        isDone: !t.isDone,
+                        watchedDate: t.isDone
+                            ? null
+                            : action.watchedDate
+                    }
                     : t
             )
 
         case ACTIONS.UPDATE:
             return state.map((t) =>
                 t.id === action.targetId
-                    ? {...t, ...action.updates}
+                    ? { ...t, ...action.updates }
                     : t
             )
 

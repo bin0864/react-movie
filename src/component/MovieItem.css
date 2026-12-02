@@ -1,83 +1,352 @@
 .MovieItem {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr) 58px;
+
+    min-height: 218px;
+
+    background-color: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+@media (hover: hover) {
+    .MovieItem:hover {
+        transform: translateY(-2px);
+        border-color: #b4a18a;
+        box-shadow: 0 5px 15px #4c362b0a;
+    }
+}
+
+/* 왼쪽 영화 포스터 */
+
+.ticket-poster {
+    padding: 12px 0 12px 12px;
+    align-self: start;
+}
+
+.ticket-poster .poster {
+    border-radius: 2px;
+}
+
+/* 중앙 영화 정보 */
+
+.ticket-content {
+    position: relative;
+
     display: flex;
-    align-items: center;
-    gap: 20px;
-    padding: 20px 15px;
-    border: 1px solid rgb(240, 240, 240);
-    border-radius: 8px;
-    background-color: white;
-}
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
 
-.MovieItem input[type="checkbox"] {
-    cursor: pointer;
-    width: 18px;
-    height: 18px;
-    accent-color: #922e2b;
-}
-
-.MovieItem .title {
-    flex: 1;
     min-width: 0;
-    font-size: 16px;
-    font-weight: bold;
-    overflow-wrap: anywhere;
+    padding: 18px 22px;
 }
 
-.MovieItem .rating {
-    color: #d4a047;
-    font-size: 18px;
+.ticket-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    padding-bottom: 10px;
+
+    border-bottom: 1px solid var(--line);
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: var(--primary);
+}
+
+.ticket-heading span:last-child {
+    font-size: 9px;
+    color: var(--muted);
     white-space: nowrap;
 }
 
-.MovieItem .date {
-    font-size: 14px;
-    color: gray;
+.MovieItem .title {
+    margin: 4px 0 0;
+    width: 100%;
+
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--text);
+
+    overflow-wrap: anywhere;
 }
 
-.MovieItem .btns-wrap {
+.ticket-rating {
+    font-size: 17px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+.ticket-date {
     display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: var(--muted);
+}
+
+.ticket-date span {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+.ticket-date time {
+    font-size: 12px;
+}
+
+/* 수정, 삭제, 관람 체크 */
+
+.ticket-controls {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
     gap: 10px;
+
+    margin-top: auto;
+    padding-top: 10px;
 }
 
-.MovieItem .btns-wrap button {
+.watch-check {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    font-size: 12px;
+    color: var(--muted);
     cursor: pointer;
-    font-size: 14px;
+}
+
+.watch-check input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.btns-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btns-wrap button {
+    padding: 4px 0;
     border: none;
-    border-radius: 5px;
-    padding: 7px 12px;
+    background-color: transparent;
+
+    font-size: 12px;
+    color: var(--muted);
 }
 
-.MovieItem .updateBtn {
-    background-color: #922e2b;
-    color: white;
+.btns-wrap .updateBtn {
+    color: var(--primary);
 }
 
-.MovieItem .deleteBtn {
-    background-color: #eeeeee;
-    color: #555555;
+.btns-wrap button:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
-.MovieItem .updateBtn:hover {
-    background-color: #70211f;
+/* 오른쪽 절취 티켓 */
+
+.ticket-stub {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    padding: 14px 8px;
+
+    background-color: #e8dece;
+    border-left: 1px dashed #b4a18a;
+
+    color: var(--primary);
 }
 
-.MovieItem .deleteBtn:hover {
-    background-color: #dddddd;
+/* 티켓의 원형 절취 홈 */
+
+.ticket-stub::before,
+.ticket-stub::after {
+    content: '';
+
+    position: absolute;
+    left: -8px;
+
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+
+    background-color: var(--paper);
+    border: 1px solid var(--line);
+
+    z-index: 3;
 }
+
+.ticket-stub::before {
+    top: -8px;
+}
+
+.ticket-stub::after {
+    bottom: -8px;
+}
+
+.stub-label {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+
+    white-space: nowrap;
+}
+
+.stub-number {
+    font-family: monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* 장식용 바코드 */
+
+.ticket-barcode {
+    width: 24px;
+    height: 42px;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        var(--primary) 0px,
+        var(--primary) 1px,
+        transparent 1px,
+        transparent 3px,
+        var(--primary) 3px,
+        var(--primary) 6px,
+        transparent 6px,
+        transparent 8px
+    );
+
+    opacity: 0.85;
+}
+
+/* 관람 완료 상태 */
 
 .MovieItem.isDone {
-    background-color: #fff8e7;
+    background-color: #f8f3e9;
+    border-color: #cabba5;
 }
 
-.MovieItem.isDone .title {
-    color: #922e2b;
+.MovieItem.isDone .ticket-stub {
+    background-color: #ded2bf;
 }
 
-.MovieItem input.title,
-.MovieItem input.date,
-.MovieItem select {
-    padding: 8px;
-    border: 1px solid rgb(220, 220, 220);
-    border-radius: 5px;
-    background-color: white;
+.MovieItem.isDone .watch-check {
+    color: var(--primary);
+}
+
+/* 스탬프와 버튼 영역 겹침 방지 */
+
+.MovieItem.isDone:not(.isEditing) .ticket-controls {
+    min-height: 80px;
+    padding-right: 118px;
+}
+
+/* 수정 모드 */
+
+.ticket-edit {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.ticket-edit input.title {
+    width: 100%;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.edit-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.edit-meta > * {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.edit-meta .rating {
+    color: var(--gold);
+}
+
+.MovieItem.isEditing .ticket-controls {
+    width: 100%;
+}
+
+/* =========================
+   티켓 포스터 크기 및 정렬 개선
+========================= */
+
+.MovieItem {
+    grid-template-columns: 160px minmax(0, 1fr) 58px;
+    min-height: 240px;
+}
+
+/* 포스터 수직 중앙 정렬 */
+
+.ticket-poster {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    align-self: stretch;
+
+    padding: 14px 10px 14px 14px;
+}
+
+/* 포스터 크기 */
+
+.ticket-poster .poster {
+    width: 100%;
+    max-width: 136px;
+    aspect-ratio: 2 / 3;
+
+    flex-shrink: 0;
+    border-radius: 2px;
+}
+
+.ticket-poster .poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 스탬프가 나타나도 티켓 크기 유지 */
+
+.ticket-controls {
+    width: 100%;
+    min-height: 80px;
+}
+
+.MovieItem.isDone:not(.isEditing) .ticket-controls {
+    padding-right: 118px;
 }
