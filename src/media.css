@@ -1,0 +1,206 @@
+/* =========================
+   태블릿 (768px 이하)
+========================= */
+
+@media (max-width: 768px) {
+    .App {
+        width: calc(100% - 40px);
+        margin: 30px auto;
+        padding: 25px;
+        gap: 25px;
+    }
+
+    .Header > h1 {
+        font-size: 34px;
+    }
+
+    .MovieItem {
+        display: grid;
+        grid-template-columns: 20px minmax(0, 1fr) auto;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .MovieItem input[type="checkbox"] {
+        grid-column: 1;
+        grid-row: 1;
+        margin: 0;
+    }
+
+    .MovieItem .title {
+        grid-column: 2 / 4;
+        grid-row: 1;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .MovieItem .rating {
+        grid-column: 2;
+        grid-row: 2;
+        font-size: 16px;
+        min-width: 0;
+    }
+
+    .MovieItem .date {
+        grid-column: 2;
+        grid-row: 3;
+        font-size: 13px;
+        min-width: 0;
+    }
+
+    .MovieItem .btns-wrap {
+        grid-column: 3;
+        grid-row: 2 / 4;
+        align-self: center;
+    }
+
+    .MovieItem input.date {
+        width: 100%;
+    }
+
+    .MovieItem select.rating {
+        width: 100%;
+        max-width: 150px;
+    }
+}
+
+
+/* =========================
+   모바일 (480px 이하)
+========================= */
+
+@media (max-width: 480px) {
+    .App {
+        width: calc(100% - 24px);
+        margin: 16px auto;
+        padding: 20px 16px;
+        gap: 22px;
+        border-radius: 12px;
+    }
+
+    /* Header */
+
+    .Header > h3 {
+        font-size: 13px;
+        margin: 0;
+    }
+
+    .Header > h1 {
+        font-size: clamp(22px, 6.5vw, 30px);
+        margin: 8px 0;
+    }
+
+    .Header > p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    /* 영화 추가 */
+
+    .MovieEditor {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 80px;
+        gap: 8px;
+    }
+
+    .MovieEditor input {
+        grid-column: 1 / -1;
+        width: 100%;
+        padding: 13px;
+        font-size: 16px;
+    }
+
+    .MovieEditor select {
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+    .MovieEditor button {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    /* 영화 목록 */
+
+    .MovieList {
+        gap: 15px;
+    }
+
+    .MovieList > h4 {
+        font-size: 18px;
+    }
+
+    .MovieList > input {
+        padding: 12px 0;
+        font-size: 16px;
+    }
+
+    .MovieList .movies-wrapper {
+        gap: 10px;
+    }
+
+    /* 개별 영화 카드 */
+
+    .MovieItem {
+        grid-template-columns: 18px minmax(0, 1fr);
+        gap: 10px;
+        padding: 14px 12px;
+    }
+
+    .MovieItem input[type="checkbox"] {
+        grid-column: 1;
+        grid-row: 1;
+        width: 17px;
+        height: 17px;
+        align-self: start;
+        margin-top: 3px;
+    }
+
+    .MovieItem .title {
+        grid-column: 2;
+        grid-row: 1;
+        font-size: 14px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .MovieItem .rating {
+        grid-column: 2;
+        grid-row: 2;
+        font-size: 16px;
+    }
+
+    .MovieItem .date {
+        grid-column: 2;
+        grid-row: 3;
+        font-size: 12px;
+    }
+
+    /* 수정 및 삭제 버튼 */
+
+    .MovieItem .btns-wrap {
+        grid-column: 2;
+        grid-row: 4;
+        justify-content: flex-end;
+        gap: 6px;
+    }
+
+    .MovieItem .btns-wrap button {
+        font-size: 13px;
+        padding: 9px 14px;
+        min-height: 40px;
+    }
+
+    /* 수정 모드 */
+
+    .MovieItem input.title,
+    .MovieItem input.date,
+    .MovieItem select.rating {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        font-size: 16px;
+    }
+}
