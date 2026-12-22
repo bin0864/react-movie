@@ -1,4 +1,5 @@
-import React, { useState, useRef } from 'react'
+import { useState, useRef } from 'react'
+import type { FormEvent } from 'react'
 import { useTodoStore } from '../context/TodoContext'
 import Poster, { PosterInput } from './Poster'
 import './MovieEdit.css'
@@ -11,15 +12,15 @@ const MovieEditor = () => {
     const [poster, setPoster] = useState("")
     const [posterLoading, setPosterLoading] = useState(false)
 
-    const inputRef = useRef()
+    const inputRef = useRef<HTMLInputElement>(null)
 
-    const onSubmit = (e) => {
+    const onSubmit = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault()
 
         if (posterLoading) return
 
         if (!title.trim()) {
-            inputRef.current.focus()
+            inputRef.current?.focus()
             return
         }
 

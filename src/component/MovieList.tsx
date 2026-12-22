@@ -1,13 +1,15 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import MovieItem from './MovieItem'
 import { useTodoStore } from '../context/TodoContext'
 import './MovieList.css'
+
+type MovieFilter = 'all' | 'watched' | 'reserved'
 
 const MovieList = () => {
     const { todos: movies } = useTodoStore()
 
     const [search, setSearch] = useState("")
-    const [filter, setFilter] = useState("all")
+    const [filter, setFilter] = useState<MovieFilter>("all")
 
     const watchedCount = movies.filter(
         movie => movie.isDone

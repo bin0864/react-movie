@@ -1,7 +1,19 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
+import type { ChangeEvent } from 'react'
 
-export const resizePoster = (file) => {
-    return new Promise((resolve, reject) => {
+type PosterProps = {
+    src: string
+    title: string
+}
+
+type PosterInputProps = {
+    value: string
+    onChange: (value: string) => void
+    onBusyChange?: (busy: boolean) => void
+}
+
+export const resizePoster = (file: File): Promise<string> => {
+    return new Promise<string>((resolve, reject) => {
         if (!file || !file.type.startsWith('image/')) {
             reject(new Error('이미지 파일을 선택해주세요.'))
             return
@@ -24,13 +36,17 @@ export const resizePoster = (file) => {
                     canvas.width = Math.max(
                         1, Math.round(img.width * ratio)
                     )
+
                     canvas.height = Math.max(
                         1, Math.round(img.height * ratio)
                     )
 
                     const ctx = canvas.getContext('2d')
 
+                    if (!ctx) throw new Error('Canvas context not found')
+
                     ctx.fillStyle = '#fff'
+
                     ctx.fillRect(
                         0, 0, canvas.width, canvas.height
                     )
@@ -55,6 +71,11 @@ export const resizePoster = (file) => {
                 reject(new Error('이미지를 불러올 수 없습니다.'))
             }
 
+            if (typeof reader.result !== 'string') {
+                reject(new Error('이미지를 읽을 수 없습니다.'))
+                return
+            }
+
             img.src = reader.result
         }
 
@@ -66,8 +87,8 @@ export const resizePoster = (file) => {
     })
 }
 
-export const Poster = ({ src, title }) => {
-    const [failedSrc, setFailedSrc] = useState(null)
+export const Poster = ({ src, title }: PosterProps) => {
+    const [failedSrc, setFailedSrc] = useState<string | null>(null)
 
     return (
         <div className="poster">
@@ -90,10 +111,13 @@ export const Poster = ({ src, title }) => {
                             aria-hidden="true"
                         >
                             <rect
-                                x="8" y="20"
-                                width="44" height="32"
+                                x="8"
+                                y="20"
+                                width="44"
+                                height="32"
                                 rx="2"
                             />
+
                             <path d="M8 20L5 11L48 2L51 11Z" />
                             <path d="M17 9L23 17M30 6L36 14" />
                             <path d="M8 31H52" />
@@ -113,12 +137,12 @@ export const PosterInput = ({
     value,
     onChange,
     onBusyChange
-}) => {
+}: PosterInputProps) => {
     const [url, setUrl] = useState("")
     const [error, setError] = useState("")
     const [loading, setLoading] = useState(false)
 
-    const onUpload = async (e) => {
+    const onUpload = async (e: ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0]
 
         e.target.value = ""
@@ -133,7 +157,11 @@ export const PosterInput = ({
             const result = await resizePoster(file)
             onChange(result)
         } catch (err) {
-            setError(err.message)
+            setError(
+                err instanceof Error
+                    ? err.message
+                    : '이미지를 처리할 수 없습니다.'
+            )
         } finally {
             setLoading(false)
             onBusyChange?.(false)

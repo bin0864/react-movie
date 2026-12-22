@@ -1,10 +1,11 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
+import type { Todo } from '../type'
 import { useTodoStore } from '../context/TodoContext'
 import Poster, { PosterInput } from './Poster'
 import WatchStamp from './WatchStamp'
 import './MovieItem.css'
 
-const toInputDate = (time) => {
+const toInputDate = (time: number): string => {
     const d = new Date(time)
 
     const mm = String(d.getMonth() + 1).padStart(2, '0')
@@ -21,7 +22,7 @@ const MovieItem = ({
     date,
     poster = "",
     watchedDate = null
-}) => {
+}: Todo) => {
     const {
         toggleTodo,
         updateTodo,
@@ -49,7 +50,7 @@ const MovieItem = ({
 
             updateTodo(id, {
                 title: editTitle.trim(),
-                rating: Number(editRating),
+                rating: editRating,
                 date: new Date(
                     editDate + 'T00:00:00'
                 ).getTime(),
@@ -85,16 +86,12 @@ const MovieItem = ({
                 ${isEdit ? 'isEditing' : ''}
             `}
         >
-            {/* 포스터 영역 */}
-
             <div className="ticket-poster">
                 <Poster
                     src={isEdit ? editPoster : poster}
                     title={isEdit ? editTitle : title}
                 />
             </div>
-
-            {/* 티켓 정보 영역 */}
 
             <div className="ticket-content">
                 <div className="ticket-heading">
@@ -119,7 +116,7 @@ const MovieItem = ({
                                 className="rating"
                                 value={editRating}
                                 onChange={(e) =>
-                                    setEditRating(e.target.value)
+                                    setEditRating(Number(e.target.value))
                                 }
                                 aria-label="평점 수정"
                             >
@@ -211,8 +208,6 @@ const MovieItem = ({
                     </div>
                 </div>
 
-                {/* 관람 완료 스탬프 */}
-
                 {isDone && !isEdit && (
                     <WatchStamp
                         watchedDate={watchedDate}
@@ -220,8 +215,6 @@ const MovieItem = ({
                     />
                 )}
             </div>
-
-            {/* 티켓 절취 영역 */}
 
             <div className="ticket-stub">
                 <span className="stub-label">
