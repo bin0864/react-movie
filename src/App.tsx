@@ -1,17 +1,12 @@
-import React from 'react'
 import Header from './component/Header'
 import MovieList from './component/MovieList'
 import MovieEditor from './component/MovieEdit'
-
-import {
-    TodoProvider,
-    useTodoStore
-} from './context/TodoContext'
+import { useTodoStore } from './context/TodoContext'
 
 import './App.css'
 import './media.css'
 
-const Diary = () => {
+function App() {
     const { storageError } = useTodoStore()
 
     return (
@@ -33,14 +28,6 @@ const Diary = () => {
                 <span>EVERY FILM HAS A STORY.</span>
             </footer>
         </main>
-    )
-}
-
-function App() {
-    return (
-        <TodoProvider>
-            <Diary />
-        </TodoProvider>
     )
 }
 

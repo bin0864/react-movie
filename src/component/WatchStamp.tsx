@@ -1,14 +1,20 @@
-import React, { useId } from 'react'
+import { useId } from 'react'
+import type { CSSProperties } from 'react'
 import './WatchStamp.css'
 
-const WatchStamp = ({ watchedDate, movieId }) => {
+type WatchStampProps = {
+    watchedDate: number | null
+    movieId: number
+}
+
+const WatchStamp = ({ watchedDate, movieId }: WatchStampProps) => {
     const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
 
     const topId = `stamp-top-${uid}`
     const bottomId = `stamp-bottom-${uid}`
     const filterId = `stamp-ink-${uid}`
 
-    const date = watchedDate
+    const date = watchedDate !== null
         ? new Date(watchedDate)
         : null
 
@@ -34,7 +40,7 @@ const WatchStamp = ({ watchedDate, movieId }) => {
     return (
         <div
             className="watch-stamp"
-            style={{ '--stamp-angle': `${angle}deg` }}
+            style={{ '--stamp-angle': `${angle}deg` } as CSSProperties}
             role="img"
             aria-label={`관람 완료 ${day} ${year}`}
         >

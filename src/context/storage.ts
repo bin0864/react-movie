@@ -1,10 +1,12 @@
+import type { Todo } from '../type'
+
 const LS_KEY = "movie-context-v1"
 
-export const loadTodos = () => {
+export const loadTodos = (): Todo[] | null => {
     try {
         const saved = JSON.parse(
             localStorage.getItem(LS_KEY) || "null"
-        )
+        ) as Todo[] | null
 
         if (!Array.isArray(saved)) return null
 
@@ -13,13 +15,12 @@ export const loadTodos = () => {
             poster: movie.poster ?? "",
             watchedDate: movie.watchedDate ?? null
         }))
-
     } catch {
         return null
     }
 }
 
-export const saveTodos = (todos) => {
+export const saveTodos = (todos: Todo[]): boolean => {
     try {
         localStorage.setItem(
             LS_KEY,
